@@ -1,0 +1,66 @@
+{
+  "inputs": [
+    {
+      "id": "ado_org",
+      "type": "promptString",
+      "description": "Azure DevOps organization name (e.g., contoso).",
+      "password": false
+    },
+    {
+      "id": "ado_domain",
+      "type": "promptString",
+      "description": "Repeat to enable specific domains: core, work, work-items, search, test-plans, repositories, wiki, pipelines, advanced-security.",
+      "password": false
+    }
+  ],
+  "servers": {
+    "microsoftdocs/mcp": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "com.microsoft/nuget": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "NuGet.Mcp.Server@1.1.43",
+        "--source",
+        "https://api.nuget.org/v3/index.json"
+      ]
+    },
+    "microsoft/azure-devops-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@latest",
+        "${input:ado_org}",
+        "-d",
+        "${input:ado_domain}"
+      ]
+    },
+    "io.github.github/github-mcp-server": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "microsoft/playwright-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "com.stackoverflow.mcp/mcp": {
+      "type": "http",
+      "url": "https://mcp.stackoverflow.com"
+    },
+    "aspire": {
+      "type": "stdio",
+      "command": "aspire",
+      "args": ["mcp", "start"]
+    },
+    "aws-docs": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@awslabs/aws-documentation-mcp-server@latest"]
+    }
+  }
+}
